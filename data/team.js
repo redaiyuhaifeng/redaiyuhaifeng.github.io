@@ -1,7 +1,7 @@
 const TEAM_SEED = {
   "projectName": "攒攒元气",
   "tagline": "把大目标拆成小事件，完成轻事件攒元气、完成重事件立即开盲盒",
-  "version": "测试版本V1.1",
+  "version": "v0.1.0 · 课程期末考核作品",
   "audience": "面向大学生的个人目标激励 Web 应用",
   "summary": "面向大学生的个人目标激励 Web 应用：把大目标拆成小事件，完成轻事件攒元气、完成重事件立即开盲盒，把抽到的东西收进自己的「收藏」展室。课程期末考核作品，预算 0 元。",
   "mainline": [
@@ -48,6 +48,8 @@ const TEAM_SEED = {
     "已知风险｜Cloudflare Pages 跨境上传不可用、EdgeOne Pages 默认域名实测 401，两条路线均已废弃不再尝试；GitHub Pages 免费版必须公开仓库，源码在 main、构建产物在 gh-pages；客户端多表写入非原子，靠集中式 api.js 顺序写入与失败提示兜底；无自动化 UI 测试，页面验证依赖手动清单。",
     "项目数据库｜Supabase 项目 ugqnsealesntpdlxbpts；建表与 RLS 脚本在 supabase/schema.sql（可重复执行），画布四张表在 supabase/canvas.sql（独立执行），AI 拆 WBS 云函数在 supabase/functions/wbs-suggest/index.ts。"
   ],
-  "takeaways": [],
-  "source": "以上内容摘自项目文件夹「元气」中的 README.md、CONSTITUTION.md、PROJECT_STATE.md、package.json、src 代码、supabase 脚本与 public/美术 资源目录。团队介绍与心得体会在元气文件夹中没有对应记录，两栏留空待补充。"
+  "takeaways": [
+    "做这个项目最大的感受是，AI 确实能帮我们把想法很快变成能跑的东西，但它不是按一下按钮就完事。刚开始我们以为把需求丢给 AI 就行，结果它经常自作主张加功能、改样式，前脚修好后脚又改回去，来回返工不少。后来我们学会先写清楚项目宪法和状态文件，每一步只让它做一小块，做完自己点一遍页面确认，再把踩过的坑记下来。像 AI 拆 WBS 那个功能，调提示词、模型报错、超时兜底，都是边试边改才顺的。总的来说，AI 省了很多打字和查资料的时间，但判断哪里对、哪里不对，还得我们自己盯着。"
+  ],
+  "source": "以上内容摘自项目文件夹「元气」中的 README.md、CONSTITUTION.md、PROJECT_STATE.md、package.json、src 代码、supabase 脚本与 public/美术 资源目录；团队成员与心得体会为后补内容。"
 };

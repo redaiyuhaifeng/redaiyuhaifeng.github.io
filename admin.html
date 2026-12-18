@@ -483,10 +483,47 @@ async function save(){
     }
     const json = await res.json();
     curSha = json.content && json.content.sha ? json.content.sha : curSha; // 更新 sha，便于连续保存
+
+    /* 单文件保存也同步引用页面的版本戳（如 team.js → team.html），避免页面继续读旧缓存 */
+    const pageRefs = PAGE_REFS[curFile] || [];
+    const stamp = dataStamp(curData);
+    const stampedPages = [];
+    if(pageRefs.length){
+      showMsg('info','已写入数据，正在更新页面版本戳 …');
+      for(const p of pageRefs){
+        const hdr = {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+        const curRes = await fetch(API + '/repos/' + OWNER + '/' + REPO + '/contents/' + p, { headers: hdr });
+        if(!curRes.ok) continue;
+        const curJson = await curRes.json();
+        const html = b64ToUtf8(curJson.content);
+        const out = stampSrc(html, curFile, stamp);
+        if(out !== html){
+          const putRes = await fetch(API + '/repos/' + OWNER + '/' + REPO + '/contents/' + p, {
+            method: 'PUT',
+            headers: Object.assign({'Content-Type': 'application/json'}, hdr),
+            body: JSON.stringify({
+              message: 'chore(page): 更新 ' + p + ' 版本戳',
+              content: utf8ToB64(out),
+              sha: curJson.sha
+            })
+          });
+          if(!putRes.ok){
+            let detail = '';
+            try{ const j = await putRes.json(); if(j && j.message) detail = '：' + j.message; }catch(e){}
+            throw new Error('数据已保存，但页面 ' + p + ' 版本戳更新失败（HTTP ' + putRes.status + detail + '）');
+          }
+        }
+        stampedPages.push(p);
+      }
+    }
     DIRTY.delete(curFile); renderPub();   // 已单独发布，从待发布列表里移除
-    showMsg('ok','🎉 已保存（单文件）。页面版本戳未更新，建议用上方「🚀 发布全站」以确保刷新即最新。');
+    showMsg('ok','🎉 已保存（单文件），引用页面版本戳已同步：' + (stampedPages.length ? stampedPages.map(p => '<b>' + esc(p) + '</b>').join('、') + '（v=' + esc(stamp) + '）' : '无引用页面') + '。刷新页面即可看到最新内容。');
   }catch(e2){
-    showMsg('err','🌐 网络请求失败：请检查网络连接后重试。（' + esc(e2 && e2.message ? e2.message : String(e2)) + '）');
+    showMsg('err','❌ 保存失败：' + esc(e2 && e2.message ? e2.message : String(e2)));
   }
 }
 
