@@ -160,8 +160,8 @@ footer a{color:var(--link-on-dark)}
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     内容来源：项目文件夹（README.md / docs/使用说明.md / docs/演示话术.md）
-     ▸ 只录入项目文件里已有的内容；团队介绍与心得体会文件里没有，保持空态，不代写
+     内容来源：项目文件夹「元气」（README.md / CONSTITUTION.md / PROJECT_STATE.md / package.json 等）
+     ▸ 只录入元气文件夹里已有的内容；团队介绍与心得体会没有对应记录，保持空态，不代写
      ▸ 编辑入口：内容控制台 admin.html → data/team.js → 一键发布
      ══════════════════════════════════════════════════════════ -->
 <script src="data/team.js"></script>
@@ -183,7 +183,7 @@ footer a{color:var(--link-on-dark)}
 <main class="wrap">
   <div class="page-head">
     <h1>🧩 团队项目</h1>
-    <p>TEAM PROJECT · 从项目文件到可演示的成品</p>
+    <p>TEAM PROJECT · 攒攒元气 · 课程期末考核作品</p>
   </div>
 
   <!-- 项目概述 -->
@@ -196,23 +196,23 @@ footer a{color:var(--link-on-dark)}
     <p class="ptag" id="pTag"></p>
     <p class="psum" id="pSum"></p>
     <div class="stats">
-      <div class="stat"><div class="v">6</div><div class="l">商家端页面</div></div>
-      <div class="stat"><div class="v">1</div><div class="l">顾客点单端</div></div>
-      <div class="stat"><div class="v">2</div><div class="l">同步模式</div></div>
+      <div class="stat"><div class="v">22</div><div class="l">卡牌</div></div>
+      <div class="stat"><div class="v">5</div><div class="l">徽章</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">手办</div></div>
       <div class="stat"><div class="v sm" id="pVerStat">—</div><div class="l">项目版本</div></div>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="hOverview">
     <div class="sec-h"><span class="num">01</span><h2 id="hOverview"><span>项目概述</span></h2></div>
-    <p class="sec-sub" id="ovSub">项目定位与核心链路，内容摘自项目 README。</p>
+    <p class="sec-sub" id="ovSub">项目定位与核心链路，内容摘自「元气」文件夹的 README.md、CONSTITUTION.md 与 PROJECT_STATE.md。</p>
     <div class="flow" id="flow"></div>
     <p class="flow-note" id="customerNote"></p>
   </section>
 
   <section class="sec" aria-labelledby="hFeature">
     <div class="sec-h"><span class="num">02</span><h2 id="hFeature"><span>功能模块</span></h2></div>
-    <p class="sec-sub">商家端 6 个入口 + 1 个顾客点单端，均来自项目 README 的「页面结构」。</p>
+    <p class="sec-sub">按「元气」文件夹的页面、代码与项目状态文件整理。</p>
     <div class="fgrid" id="features"></div>
   </section>
 
@@ -224,7 +224,7 @@ footer a{color:var(--link-on-dark)}
 
   <section class="sec" aria-labelledby="hProgress">
     <div class="sec-h"><span class="num">04</span><h2 id="hProgress"><span>项目进程与说明</span></h2></div>
-    <p class="sec-sub" id="progressSub">按项目文件整理已交付的模块与运行说明；文件未记录开发日期，故不标注时间节点。</p>
+    <p class="sec-sub" id="progressSub">按 PROJECT_STATE.md 整理已完成的阶段与运行说明。</p>
     <div class="timeline" id="progress"></div>
     <div class="ngrid" id="notes" style="margin-top:18px"></div>
   </section>
@@ -284,7 +284,7 @@ function render(){
   $('flow').innerHTML=ml.length?ml.map((s,i)=>
     `<div class="step"><span class="snum">${i+1}</span><span>${esc(s)}</span></div>`).join(''):'<div class="step"><span>项目文件未提供链路说明</span></div>';
 
-  /* 顾客端补充说明 */
+  /* 项目链接 / 补充说明 */
   $('customerNote').textContent=d.customer||'';
   $('customerNote').style.display=d.customer?'':'none';
 
