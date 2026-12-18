@@ -1,7 +1,7 @@
 const TEAM_SEED = {
   "projectName": "攒攒元气",
   "tagline": "把大目标拆成小事件，完成轻事件攒元气、完成重事件立即开盲盒",
-  "version": "v0.1.0 · 课程期末考核作品",
+  "version": "测试版本V1.1",
   "audience": "面向大学生的个人目标激励 Web 应用",
   "summary": "面向大学生的个人目标激励 Web 应用：把大目标拆成小事件，完成轻事件攒元气、完成重事件立即开盲盒，把抽到的东西收进自己的「收藏」展室。课程期末考核作品，预算 0 元。",
   "mainline": [
@@ -24,7 +24,10 @@ const TEAM_SEED = {
     "登录｜Supabase Auth 注册 / 登录 / 登出 / 会话恢复 / 受保护路由；注册即登录（mailer_autoconfirm = true，邮箱免确认）；账号 A 创建的数据账号 B 登录后绝对看不到。"
   ],
   "customer": "项目性质：课程期末考核作品，预算 0 元；线上地址：https://redaiyuhaifeng.github.io/zanzanyuanqi/（GitHub Pages，gh-pages 分支）；代码仓库：https://github.com/redaiyuhaifeng/zanzanyuanqi（Public）。",
-  "members": [],
+  "members": [
+    "黄赛",
+    "熊旭"
+  ],
   "progress": [
     "2026-12-12 · 首批功能与上线验收｜工程骨架、Tailwind 主题与 7 页路由；数据库 6 表 + RLS + 触发器 + 表权限；注册 / 登录 / 登出 / 会话恢复 / 受保护路由；跨账号隔离实测通过；GitHub Pages 上线并完成整体验收（线上 200、深链接回退、anon 无表权限）。",
     "2026-12-12 ~ 12-13 · 打卡、封面与视觉迭代｜打卡页改为手账日历并接真实后端（day_checkins，每日 +1 元气）；封面图压缩上线、背景预加载优化、导航栏滚动淡入、打字机招呼语、用户名编辑、待办接库与图标透明抠图等。",
