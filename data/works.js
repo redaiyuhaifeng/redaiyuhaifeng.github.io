@@ -40,5 +40,21 @@ const WORKS_SEED = [
       "网站"
     ],
     "date": ""
+  },
+  {
+    "title": "个人网站",
+    "cat": "",
+    "desc": "熊旭的个人网站",
+    "link": "https://xiong-xu.surge.sh",
+    "tags": [],
+    "date": ""
+  },
+  {
+    "title": "元气",
+    "cat": "",
+    "desc": "团队项目成果",
+    "link": "https://redaiyuhaifeng.github.io/zanzanyuanqi/login",
+    "tags": [],
+    "date": ""
   }
 ];
